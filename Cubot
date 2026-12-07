@@ -1,0 +1,32 @@
+import discord
+from discord.ext import commands
+
+permissao = discord.Intents.default()
+permissao.message_content = True
+
+
+cubot = commands.Bot(intents=permissao, command_prefix="\\")
+
+@cubot.command()
+async def hello(ctx):
+    bem_vindo = discord.File("imagens/cfop/imagem_CFOP.jpeg")
+    await ctx.send("Eai cubista de respeito, bora abaixar seus tempos?")
+    await ctx.send(file=bem_vindo)
+    await ctx.send("Mande o comando '\comandos' para saber mais de mim!")
+@cubot.command()
+async def comandos(ctx):
+    await ctx.send("Eai, me chamo Cubot e vou te ajudar a aprender a montar o cubo mágico do zero ao avançado")
+    await ctx.send("Para me usar basta mandar um dos seguintes comandos: \n hello \n comandos \n aprender")
+    await ctx.send("Mas nunca se esqueça disso, antes de qualquer comando coloque barra invertida, assim: \comandos")
+@cubot.command()
+async def aprender(ctx):
+    await ctx.send("Qual método iremos aprender agora? \n Camadas \n CFOP \n Roux \n ZZ")
+    await ctx.send("MENSAGEM TEMPORÁRIA! no momento o Cubot está em desenvolvimento e os comandos roux e zz não fazem nada e o cfop não tem nenhuma fórmula assim como o camadas")
+@cubot.command()
+async def camadas(ctx):
+    await ctx.send(("Qual passo? \n passo_1 \n passo_2 \n passo_3 \n passo_4 \n passo_5 \n passo_6 \n passo_7 \n passo_8"))
+@cubot.command()
+async def cfop(ctx):
+    await ctx.send(("Qual parte? \n CROSS \n F2L \n OLL \n PLL"))
+
+cubot.run("SEU TOKEN AQUI")
